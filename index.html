@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极惠俱乐部 - 专业护航 · 品质陪玩</title>
+    <meta name="description" content="极惠俱乐部专注游戏护航与陪玩服务，实惠至上、安全高效，未成年人请勿下单。">
+    <meta name="keywords" content="极惠俱乐部,游戏护航,陪玩,暗区突围护航">
+    <link rel="icon" href="biglogo.jpg">
+    <style>
+        /* ================= 基础重置 ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --accent: #f97316;
+            --accent-light: #fff7ed;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --radius: 16px;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; }
+
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ================= 顶部导航 ================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .navbar .container {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+        /* 【图片预留位 1：俱乐部 Logo】 */
+        .brand-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .brand-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 9px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .nav-btn:hover { background: #1d4ed8; }
+
+        /* ================= 首屏 Hero ================= */
+        .hero {
+            padding: 70px 0 60px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .hero-title {
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+        .hero-title span { color: var(--primary); }
+        .hero-desc {
+            color: var(--text-gray);
+            font-size: 16px;
+            margin-bottom: 28px;
+            max-width: 520px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-outline {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* 【图片预留位 2：首屏主视觉/俱乐部宣传图】 */
+        .hero-image-box {
+            flex: 1;
+            min-width: 300px;
+            height: 280px;
+            background: #eef2ff;
+            border: 2px dashed #c7d2fe;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .hero-image-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ================= 数据信任栏 ================= */
+        .trust-bar {
+            padding: 10px 0 60px;
+        }
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            background: #fff;
+            padding: 28px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .trust-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .trust-label {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        /* ================= 俱乐部介绍 ================= */
+        .about {
+            padding: 40px 0 70px;
+        }
+        .about-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        }
+        /* 【图片预留位 3：俱乐部头像】 */
+        .club-avatar-large {
+            width: 130px;
+            height: 130px;
+            border-radius: 30px;
+            background: var(--primary-light);
+            border: 3px solid var(--primary);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 13px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .club-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+        .about-text { flex: 1; min-width: 260px; }
+        .about-text h2 { font-size: 26px; margin-bottom: 12px; }
+        .about-text p { color: var(--text-gray); font-size: 15px; }
+
+        /* ================= 两大核心业务 ================= */
+        .services {
+            padding: 20px 0 80px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        .biz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+        .biz-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .biz-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+        /* 【图片预留位 4：护航/陪玩 业务配图】 */
+        .biz-img {
+            height: 200px;
+            background: #eef2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+        }
+        .biz-img.orange {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+        .biz-img img { width: 100%; height: 100%; object-fit: cover; }
+        .biz-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255,255,255,0.92);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .biz-img.orange .biz-badge { color: var(--accent); }
+
+        .biz-body {
+            padding: 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .biz-body h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .biz-body p {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .biz-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .biz-features span {
+            background: var(--bg-page);
+            color: var(--text-dark);
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .biz-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+        }
+        .biz-link.orange { background: var(--accent); }
+
+        /* ================= 服务流程 ================= */
+        .process { padding: 0 0 80px; }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .process-item {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+        }
+        .process-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .process-item h4 { font-size: 17px; margin-bottom: 6px; }
+        .process-item p { font-size: 14px; color: var(--text-gray); }
+
+        /* ================= 页脚 ================= */
+        footer {
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            padding: 36px 0;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* ================= 移动端适配 ================= */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 32px; }
+            .hero { padding: 40px 0; }
+            .about-card { padding: 26px; text-align: center; justify-content: center; }
+            .section-header h2 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="brand-avatar">
+                    <img src="logo2.jpg">
+                </div>
+                <span>极惠俱乐部</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#about">关于我们</a>
+                <a href="#services">主营项目</a>
+                <a href="#process">下单流程</a>
+            </nav>
+
+            <!-- ====================================================== -->
+            <!-- 【网址预留位 1：右上角“立即下单”跳转网址】             -->
+            <!-- 把下面 href 里的 https://shop-a3u49.cddtcyxgs.com 换成你的真实链接 -->
+            <!-- 如果不需要新窗口打开，可以删掉 target="_blank"            -->
+            <!-- ====================================================== -->
+            <a href="https://shop-a3u49.cddtcyxgs.com" target="_blank" class="nav-btn">立即下单</a>
+
+        </div>
+    </header>
+
+    <!-- 首屏 Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">专业护航 · 品质陪玩</span>
+                <h1 class="hero-title">专注<span>护航</span>与<span>陪玩</span><br>两大核心业务</h1>
+                <p class="hero-desc">
+                    极惠俱乐部，真诚服务每一位玩家。不做花里胡哨，专注做好“护航”与“陪玩”两大模块，实惠至上，未成年人请勿下单。
+                </p>
+                <div class="hero-actions">
+                    <!-- 【网址预留位 2（可选）：首屏“查看业务详情”按钮】 -->
+                    <a href="#services" class="btn-primary">查看业务详情</a>
+                    <a href="#about" class="btn-outline">了解俱乐部</a>
+                </div>
+            </div>
+
+            <!-- 【图片预留位 2：首屏宣传大图】 -->
+            <div class="hero-image-box">
+                <img src="banner.jpg" alt="俱乐部宣传图">
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据信任栏 -->
+    <section class="trust-bar">
+        <div class="container">
+            <div class="trust-grid">
+                <div>
+                    <div class="trust-num">500+</div>
+                    <div class="trust-label">累计服务玩家</div>
+                </div>
+                <div>
+                    <div class="trust-num">99.8%</div>
+                    <div class="trust-label">订单完成率</div>
+                </div>
+                <div>
+                    <div class="trust-num">100%</div>
+                    <div class="trust-label">服务承诺必达</div>
+                </div>
+                <div>
+                    <div class="trust-num">24H</div>
+                    <div class="trust-label">在线接单客服</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 俱乐部介绍 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-card">
+                <!-- 【图片预留位 3：俱乐部头像】 -->
+                <div class="logo.jpg"><img src="logo.jpg" alt="俱乐部宣传图" style="width: 100%; max-width: 180px; height: 180px; object-fit: contain; margin: 0 auto; display: block;">
+                </div>
+
+                <div class="about-text">
+                    <h2>关于极惠俱乐部</h2>
+                    <p>
+                        极惠俱乐部是一家专注于游戏护航与陪玩服务的实力型俱乐部。我们坚持“实惠至上、安全高效”的原则，所有订单均为实名打手执行，严格保障玩家账号安全与游戏体验。客服没回消息时请耐心等待，我们一定会处理。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 两大核心业务 -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>两大核心业务</h2>
+                <p>只做我们最擅长的：护航 & 陪玩</p>
+            </div>
+
+            <div class="biz-grid">
+                <!-- 模块 1：护航 -->
+                <div class="biz-card">
+                    <div class="biz-img">
+                        <span class="biz-badge">模块一</span>
+                        <img src="escort.jpg" alt="护航业务">
+                    </div>
+                    <div class="biz-body">
+                        <h3>专业护航</h3>
+                        <p>打手战术配合到位，保护老板安全撤离 下单后请交给我们</p>
+                        <div class="biz-features">
+                            <span>全程保护</span>
+                            <span>安全撤离</span>
+                            <span>不卡保底</span>
+                        </div>
+                        <!-- 【网址预留位 3（可选）：护航业务按钮跳转】把 javascript:void(0) 换成你的网址 -->
+                        <a href="https://shop-a3u49.cddtcyxgs.com" class="biz-link">咨询护航单</a>
+                    </div>
+                </div>
+
+                <!-- 模块 2：陪玩 -->
+                <div class="biz-card">
+                    <div class="biz-img orange">
+                        <span class="biz-badge">模块二</span>
+                        <img src="playmate.jpg" alt="陪玩业务">
+                    </div>
+                    <div class="biz-body">
+                        <h3>品质陪玩服务</h3>
+                        <p>声音好听、技术在线的陪玩队员在线接单，拒绝冷场，快乐开黑。无论娱乐赚钱还是上分，都能给你最佳的游戏陪伴体验。</p>
+                        <div class="biz-features">
+                            <span>拒绝冷场</span>
+                            <span>快乐开黑</span>
+                            <span>技术在线</span>
+                        </div>
+                        <!-- 【网址预留位 4（可选）：陪玩业务按钮跳转】把 javascript:void(0) 换成你的网址 -->
+                        <a href="https://shop-a3u49.cddtcyxgs.com" class="biz-link orange">咨询陪玩单</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务流程 -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>下单流程</h2>
+                <p>简单四步，快速安排</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-item">
+                    <div class="process-num">1</div>
+                    <h4>点击下单</h4>
+                    <p>输入ID与联系方式</p>
+                </div>
+                <div class="process-item">
+                    <div class="process-num">2</div>
+                    <h4>确认价格</h4>
+                    <p>透明报价，确认陪玩时长或护航目标</p>
+                </div>
+                <div class="process-item">
+                    <div class="process-num">3</div>
+                    <h4>开始服务</h4>
+                    <p>安排打手上号，全程高效执行。</p>
+                </div>
+                <div class="process-item">
+                    <div class="process-num">4</div>
+                    <h4>验收结单</h4>
+                    <p>达成目标或完成陪玩时长后验收，售后有保障。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-links">
+                <a href=" ">首页</a >
+                <a href="#about">关于我们</a >
+                <a href="#services">主营项目</a >
+                <a href="#process">下单流程</a >
+            </div>
+
+            <!-- 抖音与公众号入口（已带官方图标） -->
+            <div style="display: flex; justify-content: center; gap: 16px; margin: 20px 0; flex-wrap: wrap;">
+                <!-- 抖音：把 href 换成你的抖音主页链接 -->
+                <a href=" https://v.douyin.com/GPXDQ0ZZVTM/ 4@8.com :7pm" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #000; color: #fff; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                    官方抖音
+                </a >
+
+                <!-- 公众号：把 href 换成你的公众号二维码图片名 -->
+                <a href="wechat-qr.jpg" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #07c160; color: #fff; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M8.5 4C4.91 4 2 6.46 2 9.5c0 1.68.89 3.18 2.3 4.18l-.58 1.74 2.02-.99c.84.24 1.75.38 2.76.38.2 0 .4-.01.6-.03-.13-.42-.2-.86-.2-1.32 0-2.97 2.87-5.38 6.4-5.38.21 0 .41.01.61.03C15.45 5.7 12.27 4 8.5 4zm-2.25 3a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm4.5 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zM16 9c-3.31 0-6 2.24-6 5s2.69 5 6 5c.73 0 1.43-.11 2.07-.31L20 20l-.49-1.48C20.99 17.61 22 15.91 22 14c0-2.76-2.69-5-6-5zm-2 2.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zm4 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"/>
+                    </svg>
+                    微信公众号
+                </a >
+            </div>
+
+            <p>© 2025 极惠俱乐部 版权所有 | 实惠至上 · 未成年人请勿下单</p >
+        </div>
+    </footer>
+
+</body>
+</html>
